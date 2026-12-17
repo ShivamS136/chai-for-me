@@ -4,13 +4,28 @@ What changed in each release of buy-me-a-chai, written for creators running thei
 
 To get a release, run **Update from template** from your repo's Actions tab ([SETUP.md](docs/SETUP.md#keeping-up-with-the-template-optional)). Versions follow [semver](https://semver.org): a **major** bump means `chai.config.yaml` changed in a way you must act on, and its entry says exactly what to do.
 
+**Workflow files need one extra step.** Template updates can never change files in `.github/workflows/`; GitHub doesn't let automation write there. So when a release changes one, its entry has a **Workflow file changed** box naming the file. Copy it across by hand using the two links the update gives you ([SETUP.md → Keeping up with the template](docs/SETUP.md#keeping-up-with-the-template-optional)), or set up [`TEMPLATE_PAT`](docs/SETUP.md#optional-let-updates-carry-workflow-files-too-template_pat) once so updates carry workflow files for you.
+
 ## [Unreleased]
+
+## [1.1.2] — 2026-12-17
+
+### Changed
+- **A bigger favicon.** The browser-tab icon drops the beige circle behind the glass and is cropped tight, so the glass fills far more of the tab. On a dark browser tab its outline turns light so it stays visible.
+- **A shorter glass in every icon.** The favicon, the header logo and the home-screen icon all use a slightly shorter glass. The header logo and home-screen icon keep their circle, now with the heart inside it. The social card is unchanged.
+- **Setup guide:** the note that template updates can't include workflow files is now a highlighted box in SETUP.md instead of a bullet that was easy to miss.
+
+> **Updating:** if you're already on 1.1.1's updater and never replaced `public/favicon.svg`, **Update from template** brings in the new favicon on its own. Still on an older updater? See 1.1.1 below first.
 
 ## [1.1.1] — 2026-12-17
 
 ### Fixed
 - **Template updates now refresh `public/` files you never touched.** Before, the updater kept your whole `public/` folder exactly as it was, so the template's favicon and social card never reached existing pages. Now it goes file by file: files you replaced or added (your photo, your own card, your CNAME) are still kept, files you never changed are updated to the template's newest version, and a template file you deleted stays deleted. The update's pull request lists what it refreshed (ADR-051).
-  - **To get this fix:** the updater can't change its own workflow file, so copy the template's [`update-template.yml`](https://github.com/ShivamS136/buy-me-a-chai/blob/main/.github/workflows/update-template.yml) into `.github/workflows/` in your repo (or set up `TEMPLATE_PAT`, see SETUP.md). Then run **Update from template** again; that run picks up v1.1.0's new favicon and social card too.
+
+> [!IMPORTANT]
+> **Workflow file changed: `.github/workflows/update-template.yml`.** This fix lives in the updater itself, and an update can't change its own workflow file, so it won't arrive on its own:
+> 1. Copy the template's [`update-template.yml`](https://github.com/ShivamS136/buy-me-a-chai/blob/main/.github/workflows/update-template.yml) over yours, following [SETUP.md → Keeping up with the template](docs/SETUP.md#keeping-up-with-the-template-optional). The update run lists it with a link to the template's version and one to the right editor in your repo. Or set up [`TEMPLATE_PAT`](docs/SETUP.md#optional-let-updates-carry-workflow-files-too-template_pat) and skip this step for good.
+> 2. Run **Update from template** again. That run also brings in v1.1.0's new favicon and social card.
 
 ### Added
 - This changelog.
@@ -45,7 +60,8 @@ First public release: a zero-commission, self-hosted UPI donation page. Fork the
 
 UPI QR path confirmed on GPay and PhonePe on real devices.
 
-[Unreleased]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.1.2...HEAD
+[1.1.2]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ShivamS136/buy-me-a-chai/releases/tag/v1.0.0
